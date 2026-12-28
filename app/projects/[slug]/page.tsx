@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
-import { ProjectPage } from "@/components/project/project-page"
+import { ProjectPage } from "@/components/project-page"
 import { getAllProjectSlugs, getProjectBySlug } from "@/constants/projects"
 import {
   DEFAULT_SOCIAL_IMAGE,

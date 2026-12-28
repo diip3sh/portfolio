@@ -5,8 +5,6 @@ import type { Metadata, Viewport } from "next"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
-import { TooltipProvider } from "@/components/ui/tooltip"
-import { Toaster } from "@/components/ui/sonner"
 import {
   DEFAULT_SOCIAL_IMAGE,
   DEFAULT_SOCIAL_VIDEO,
@@ -17,7 +15,7 @@ import {
   SITE_URL,
   X_HANDLE,
 } from "@/lib/seo"
-import { Analytics } from '@vercel/analytics/next';
+import { Analytics } from "@vercel/analytics/next"
 
 export const metadata: Metadata = {
   metadataBase: SITE_URL,
@@ -80,7 +78,7 @@ export const viewport: Viewport = {
 
 const fontSans = Geist({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-geist",
 })
 
 // Subset of the OTFs to Basic Latin, Latin-1, curly quotes, dashes, bullet,
@@ -98,7 +96,7 @@ const commitMono = localFont({
       style: "normal",
     },
   ],
-  variable: "--font-mono",
+  variable: "--font-commit-mono",
 })
 
 const instrumentSerif = Instrument_Serif({
@@ -117,29 +115,16 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       className={cn(
-        "no-scrollbar antialiased",
+        "font-sans antialiased",
         fontSans.variable,
-        "font-mono",
         commitMono.variable,
         instrumentSerif.variable
       )}
     >
       <body>
         <ThemeProvider>
-          <TooltipProvider>
-            {children}
-            <Analytics />
-            <Toaster
-              toastOptions={{
-                style: {
-                  width: "fit-content",
-                  padding: "10px 20px",
-                },
-              }}
-              position="bottom-left"
-              richColors
-            />
-          </TooltipProvider>
+          {children}
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>

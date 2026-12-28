@@ -3,16 +3,12 @@
 import dynamic from "next/dynamic"
 import type { ComponentType } from "react"
 
-import { MediaPlaceholder } from "@/components/portfolio/media-placeholder"
-
 export type ShowcaseComponentProps = {
   resetSignal?: number
 }
 
 const ComponentLoadingPlaceholder = () => (
-  <div className="relative size-full min-h-[inherit] overflow-hidden bg-portfolio-media">
-    <MediaPlaceholder variant="component" />
-  </div>
+  <div aria-hidden="true" className="size-full min-h-[inherit] bg-muted" />
 )
 
 const CardHoverShowcase = dynamic<ShowcaseComponentProps>(

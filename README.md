@@ -9,7 +9,7 @@ A production portfolio for a design engineer building polished digital products 
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Bun](https://img.shields.io/badge/Bun-1.3+-000000?style=for-the-badge&logo=bun)](https://bun.sh)
 
-![Portfolio home page](docs/screenshots/home.png)
+> **Redesign in progress.** `main` holds the content, SEO setup, and interactive showcases on bare, unstyled pages. The previous design lives on the [`backup`](https://github.com/diip3sh/portfolio/tree/backup) branch.
 
 ## Why this exists
 
@@ -57,15 +57,13 @@ Open `http://localhost:3000`.
 
 ```txt
 app/                         Next.js routes, metadata, API routes, sitemap, robots
-components/home/             Home page sections
-components/portfolio/        Portfolio cards, gallery, navigation, shared layout pieces
-components/project/          Project detail page sections
+components/home-page.tsx     Bare home page rendering all content
+components/project-page.tsx  Bare project detail page
+components/media.tsx         Image and video renderer for project data
 components/showcase/         Interactive showcase components
-components/ui/               Shared UI primitives
 constants/home/              Home page copy and content data
 constants/portfolio/         Contact links, social links, and portfolio project data
 constants/projects/          Project navigation and index helpers
-docs/                        Implementation notes and screenshots
 hooks/                       Shared React hooks
 lib/                         Utilities and SEO constants
 public/                      Static images, icons, fonts, favicon, and OG assets
@@ -75,13 +73,13 @@ sounds/                      Audio assets
 ## Content editing
 
 - **Intro copy:** edit `constants/home/intro.ts`.
+- **Hobbies:** edit `constants/home/hobbies.ts`.
 - **About and stats:** edit `constants/home/about.ts`.
-- **Clients, stack, experience, awards, hobbies, and footer:** edit the matching files in `constants/home/`.
+- **Clients, stack, experience, certifications, vault, and footer:** edit the matching files in `constants/home/`.
 - **Portfolio projects:** edit `constants/portfolio/projects.ts`.
 - **Project navigation:** edit `constants/projects/navigation.ts`.
 - **Contact and social links:** edit `constants/portfolio/contact.ts` and `constants/portfolio/social.ts`.
 - **SEO title, description, canonical URL, and social image:** edit `lib/seo.ts`.
-- **README screenshot:** update `docs/screenshots/home.png`.
 
 ## Verification
 

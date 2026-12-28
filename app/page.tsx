@@ -1,4 +1,4 @@
-import { HomePage } from "@/components/home/home-page"
+import { HomePage } from "@/components/home-page"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo"
 
 export default function Page() {

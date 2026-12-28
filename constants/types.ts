@@ -89,6 +89,9 @@ export type HomeIntro = {
   name: string
   role: string
   description: string
+  bio: string
+  currentCompany: SocialLink
+  avatarSrc: string
   avatarAlt: string
 }
 
@@ -134,8 +137,7 @@ export type VaultItem = {
 
 export type Hobby = {
   title: string
-  media: string[]
-  description: string
+  media: { src: string; alt: string }[]
 }
 
 export type ClientLogo = {

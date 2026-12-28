@@ -14,16 +14,16 @@ export const EditTimeShowcase = () => {
   }
 
   return (
-    <div className="flex aspect-[4/5] w-full flex-col justify-between bg-portfolio-media p-framer-5 text-gallery-white">
-      <div className="flex flex-col gap-framer-2">
-        <p className="type-label text-muted-foreground">Interactive</p>
-        <h3 className="type-heading-1">Edit time</h3>
-        <p className="max-w-[320px] type-body-small text-muted-foreground">
+    <div className="flex aspect-[4/5] w-full flex-col justify-between bg-muted p-5 text-foreground">
+      <div className="flex flex-col gap-2">
+        <p className="text-sm text-muted-foreground">Interactive</p>
+        <h3 className="text-2xl font-medium">Edit time</h3>
+        <p className="max-w-[320px] text-base text-muted-foreground">
           Select a time slot and watch the active state update directly in the
           card.
         </p>
       </div>
-      <div className="flex flex-col gap-framer-2">
+      <div className="flex flex-col gap-2">
         {timeOptions.map((time) => {
           const isSelected = selectedTime === time
 
@@ -33,14 +33,14 @@ export const EditTimeShowcase = () => {
               type="button"
               onClick={() => handleSelectTime(time)}
               aria-pressed={isSelected}
-              className={`flex items-center justify-between rounded-sm border px-framer-4 py-framer-3 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${
+              className={`flex items-center justify-between rounded-sm border px-4 py-3 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${
                 isSelected
-                  ? "border-gallery-white bg-gallery-white text-absolute-black"
-                  : "border-border bg-absolute-black text-gallery-white hover:border-gallery-white"
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-border bg-background text-foreground hover:border-foreground"
               }`}
             >
-              <span className="type-body-small">{time}</span>
-              <span className="type-label">
+              <span className="text-base">{time}</span>
+              <span className="text-sm">
                 {isSelected ? "Selected" : "Pick"}
               </span>
             </button>
