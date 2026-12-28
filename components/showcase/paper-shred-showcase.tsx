@@ -290,6 +290,7 @@ export const PaperShredButton = ({ resetSignal = 0 }: PaperShredButtonProps) => 
             animate={shredState}
             aria-label="Shred document"
             className={buttonClassName}
+            data-ruido="tap"
             disabled={isShredDisabled(shredState)}
             onBlur={handlePreviewEnd}
             onClick={handleShred}

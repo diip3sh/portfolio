@@ -8,7 +8,12 @@ export default function NotFound() {
         Looks like this page doesn&apos;t exist. You can head back to the
         homepage or explore the work instead.
       </p>
-      <Link href="/" className="underline">
+      <Link
+        href="/"
+        data-ruido
+        data-ruido-emphasis="subtle"
+        className="underline"
+      >
         Take me back!
       </Link>
     </main>

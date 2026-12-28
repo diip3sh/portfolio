@@ -44,7 +44,14 @@ type ExternalLinkProps = {
 }
 
 const ExternalLink = ({ href, children }: ExternalLinkProps) => (
-  <a href={href} target="_blank" rel="noreferrer" className="underline">
+  <a
+    href={href}
+    target="_blank"
+    rel="noreferrer"
+    data-ruido
+    data-ruido-emphasis="subtle"
+    className="underline"
+  >
     {children}
   </a>
 )
@@ -79,7 +86,12 @@ export const HomePage = () => (
         <ul>
           {portfolioProjects.map((project) => (
             <li key={project.slug}>
-              <Link href={`/projects/${project.slug}`} className="underline">
+              <Link
+                href={`/projects/${project.slug}`}
+                data-ruido
+                data-ruido-emphasis="subtle"
+                className="underline"
+              >
                 {project.title}
               </Link>
             </li>
@@ -193,10 +205,20 @@ export const HomePage = () => (
       <h2>{footerContact.heading}</h2>
       <p>{footerContact.body}</p>
       <address className="flex flex-col not-italic">
-        <a href={`mailto:${portfolioContact.email}`} className="underline">
+        <a
+          href={`mailto:${portfolioContact.email}`}
+          data-ruido
+          data-ruido-emphasis="subtle"
+          className="underline"
+        >
           {portfolioContact.email}
         </a>
-        <a href={portfolioContact.phoneHref} className="underline">
+        <a
+          href={portfolioContact.phoneHref}
+          data-ruido
+          data-ruido-emphasis="subtle"
+          className="underline"
+        >
           {portfolioContact.phone}
         </a>
       </address>

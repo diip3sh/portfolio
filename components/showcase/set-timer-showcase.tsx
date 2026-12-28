@@ -449,6 +449,7 @@ export const SetTimer = ({ resetSignal = 0 }: SetTimerProps) => {
           <button
             type="button"
             onClick={handleOpenPicker}
+            data-ruido="open"
             className="flex size-full cursor-pointer items-center gap-4 rounded-full px-6 text-left outline-none focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-inset"
           >
             <TimerIcon />
@@ -469,6 +470,7 @@ export const SetTimer = ({ resetSignal = 0 }: SetTimerProps) => {
           <motion.button
             type="button"
             onClick={handleStart}
+            data-ruido="tap"
             whileTap={{ scale: 0.96 }}
             className="mb-5 grid shrink-0 cursor-pointer place-items-center rounded-full bg-[#004d09] px-5 text-[32px] font-medium text-[#32ff43] outline-none focus-visible:ring-2 focus-visible:ring-[#32ff43]"
           >
@@ -490,6 +492,7 @@ export const SetTimer = ({ resetSignal = 0 }: SetTimerProps) => {
           <motion.button
             type="button"
             onClick={handlePauseResume}
+            data-ruido="toggle"
             whileTap={{ scale: 0.96 }}
             className="relative grid h-[52px] w-[100px] cursor-pointer place-items-center overflow-hidden rounded-full bg-orange-950/50 text-[18px] font-medium text-orange-400 outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
           >
@@ -517,6 +520,7 @@ export const SetTimer = ({ resetSignal = 0 }: SetTimerProps) => {
           <motion.button
             type="button"
             onClick={handleCancel}
+            data-ruido="close"
             whileTap={{ scale: 0.96 }}
             className="grid cursor-pointer place-items-center rounded-full bg-white/10 px-5 py-3 text-[18px] font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-white/80"
           >

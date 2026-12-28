@@ -27,6 +27,7 @@ The portfolio is designed as evidence of the work itself: precise visual systems
 
 - **Framework:** Next.js 16 App Router
 - **UI:** React 19, TypeScript, Tailwind CSS 4, Motion, Base UI, shadcn
+- **Sound:** [ruido](https://ruido.ana.sh/docs). Add `data-ruido` to an element to give it a sound; setup and the on/off button are in `components/site-sound.tsx`
 - **Testing:** Vitest, Testing Library, jsdom
 - **Tooling:** Bun, oxlint, Prettier
 
@@ -67,7 +68,6 @@ constants/projects/          Project navigation and index helpers
 hooks/                       Shared React hooks
 lib/                         Utilities and SEO constants
 public/                      Static images, icons, fonts, favicon, and OG assets
-sounds/                      Audio assets
 ```
 
 ## Content editing

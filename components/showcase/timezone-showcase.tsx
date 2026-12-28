@@ -642,6 +642,7 @@ export const TimezoneShowcase = () => {
               : "See more world clock rows"
           }
           aria-expanded={expanded}
+          data-ruido={expanded ? "close" : "open"}
           onClick={() => setExpanded((previous) => !previous)}
           whileHover={shouldReduceMotion ? undefined : "hover"}
           whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}

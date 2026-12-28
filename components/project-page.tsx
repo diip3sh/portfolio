@@ -10,7 +10,12 @@ type ProjectPageProps = {
 // Unstyled starting point: every project field is rendered, nothing is designed.
 export const ProjectPage = ({ project }: ProjectPageProps) => (
   <main className="mx-auto flex max-w-3xl flex-col gap-8 p-6">
-    <Link href="/" className="underline">
+    <Link
+      href="/"
+      data-ruido
+      data-ruido-emphasis="subtle"
+      className="underline"
+    >
       Back
     </Link>
 
@@ -22,6 +27,8 @@ export const ProjectPage = ({ project }: ProjectPageProps) => (
           href={project.link}
           target="_blank"
           rel="noreferrer"
+          data-ruido
+          data-ruido-emphasis="subtle"
           className="underline"
         >
           {project.link}

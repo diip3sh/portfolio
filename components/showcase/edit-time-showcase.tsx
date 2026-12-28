@@ -33,6 +33,7 @@ export const EditTimeShowcase = () => {
               type="button"
               onClick={() => handleSelectTime(time)}
               aria-pressed={isSelected}
+              data-ruido="select"
               className={`flex items-center justify-between rounded-sm border px-4 py-3 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${
                 isSelected
                   ? "border-foreground bg-foreground text-background"

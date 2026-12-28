@@ -280,6 +280,7 @@ export const SubscriptionShowcase = () => {
                 : "Expand monthly spend categories"
             }
             className="flex size-7.5 shrink-0 items-center justify-center text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+            data-ruido={isExpanded ? "close" : "open"}
             onClick={handleToggleCategories}
             onPointerDown={handleTogglePointerDown}
             type="button"

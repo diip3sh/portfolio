@@ -172,6 +172,7 @@ export const ScanDocumentButton = ({
       <button
         aria-label={LABELS[status]}
         className="flex cursor-pointer items-center gap-2 rounded-md border border-b-4 border-lime-500 bg-primary px-5 py-1.5"
+        data-ruido="tap"
         disabled={status !== "idle"}
         onClick={handleScan}
         type="button"

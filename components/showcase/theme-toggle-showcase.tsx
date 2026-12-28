@@ -3,13 +3,9 @@
 import { type ChangeEvent, useEffect, useState } from "react"
 import { useTheme } from "next-themes"
 
-import { useSound } from "@/hooks/use-sound"
-import { clickSoftSound } from "@/sounds/click-soft"
-
 export const ThemeToggle = () => {
   const { resolvedTheme, setTheme } = useTheme()
   const [isMounted, setIsMounted] = useState(false)
-  const [playToggleSound] = useSound(clickSoftSound, { volume: 0.25 })
   const isDarkTheme = isMounted ? resolvedTheme === "dark" : false
 
   useEffect(() => {
@@ -17,7 +13,6 @@ export const ThemeToggle = () => {
   }, [])
 
   const handleThemeChange = (event: ChangeEvent<HTMLInputElement>) => {
-    playToggleSound()
     setTheme(event.target.checked ? "dark" : "light")
   }
 
@@ -53,6 +48,7 @@ export const ThemeToggle = () => {
           type="checkbox"
           aria-label={`${isDarkTheme ? "Switch to light mode" : "Switch to dark mode"}`}
           checked={isDarkTheme}
+          data-ruido="toggle"
           onChange={handleThemeChange}
         />
         <div
