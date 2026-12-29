@@ -16,7 +16,7 @@ export const homeHobbies: Hobby[] = [
   {
     title: "Film and TV series",
     media: [
-      { src: "/hobbies/tb.png", alt: "The Bear" },
+      { src: "/hobbies/tb.png", alt: "The Boys" },
       { src: "/hobbies/netflix.svg", alt: "Netflix" },
       { src: "/hobbies/bb.png", alt: "Breaking Bad" },
     ],

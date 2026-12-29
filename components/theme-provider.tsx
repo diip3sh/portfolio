@@ -1,17 +1,24 @@
 "use client"
 
+import { usePathname } from "next/navigation"
 import * as React from "react"
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
+
+import { getView } from "@/lib/views"
 
 function ThemeProvider({
   children,
   ...props
 }: React.ComponentProps<typeof NextThemesProvider>) {
+  const view = getView(usePathname())
+
   return (
     <NextThemesProvider
       attribute="class"
       defaultTheme="dark"
       enableSystem
+      // The vivid view has its own colours; only the boring one follows the theme.
+      forcedTheme={view === "vivid" ? "light" : undefined}
       disableTransitionOnChange
       {...props}
     >
@@ -35,11 +42,11 @@ function isTypingTarget(target: EventTarget | null) {
 }
 
 function ThemeHotkey() {
-  const { resolvedTheme, setTheme } = useTheme()
+  const { forcedTheme, resolvedTheme, setTheme } = useTheme()
 
   React.useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.repeat) {
+      if (forcedTheme || event.defaultPrevented || event.repeat) {
         return
       }
 
@@ -68,7 +75,7 @@ function ThemeHotkey() {
     return () => {
       window.removeEventListener("keydown", onKeyDown)
     }
-  }, [resolvedTheme, setTheme])
+  }, [forcedTheme, resolvedTheme, setTheme])
 
   return null
 }

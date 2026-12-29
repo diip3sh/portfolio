@@ -120,11 +120,28 @@
 }
 
 @layer base {
+  /* Keeps linked sections clear of the sticky header. Set on the sections, as
+     scroll padding on the page also moves it when a header link gets focus. */
+  :is(section, article, footer, li)[id] {
+    scroll-margin-top: 3.5rem;
+  }
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* The boring view prints as a CV, always in black on white. */
+@media print {
+  :root,
+  .dark {
+    color-scheme: light;
+    --background: oklch(1 0 0);
+    --foreground: oklch(0 0 0);
+    --muted-foreground: oklch(0.4 0 0);
+    --border: oklch(0.7 0 0);
   }
 }
 

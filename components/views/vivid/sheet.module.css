@@ -1,0 +1,455 @@
+/* Drawing paper with rulers along the edges. Everything sits on one grid: a
+   line every 20px, a darker one every 100px, counted from the content column. */
+
+.page {
+  --ruler: 16px;
+  --pad: 20px;
+  --nav-row: 44px;
+  --col: calc(100% - var(--ruler) - 2 * var(--pad));
+  --zero: calc(var(--ruler) + var(--pad));
+  overflow-x: clip;
+}
+
+@media (min-width: 640px) {
+  .page {
+    --ruler: 20px;
+    --pad: 28px;
+  }
+}
+
+/* From here the column is a whole number of large squares wide. */
+@media (min-width: 1024px) {
+  .page {
+    /* Two small squares. */
+    --nav-row: 40px;
+    --col: round(down, 100% - 200px, 100px);
+    --zero: round(down, calc(50% - var(--col) / 2), 1px);
+  }
+}
+
+@media (min-width: 1400px) {
+  .page {
+    --col: min(1400px, round(down, 100% - 300px, 100px));
+  }
+}
+
+.page [id] {
+  scroll-margin-top: var(--ruler);
+}
+
+.sheet {
+  --mat: #ededea;
+  --fine: rgb(24 26 30 / 5%);
+  --major: rgb(24 26 30 / 10.5%);
+  --rail: rgb(24 26 30 / 26%);
+  --tick: rgb(24 26 30 / 45%);
+  --digit: #70767d;
+  --mark: #2160f0;
+  --background: var(--mat);
+  --foreground: #16181a;
+  --muted: #e2e2de;
+  --muted-foreground: #585e64;
+  --border: rgb(24 26 30 / 20%);
+  position: relative;
+  isolation: isolate;
+  background: var(--mat);
+  color: var(--foreground);
+}
+
+.sheet[data-tone="record"] {
+  --mat: #16181c;
+  --fine: rgb(214 226 255 / 4.5%);
+  --major: rgb(214 226 255 / 10%);
+  --rail: rgb(214 226 255 / 26%);
+  --tick: rgb(214 226 255 / 45%);
+  --digit: #8a919c;
+  --mark: #7aa2ff;
+  --foreground: #f1f3f7;
+  --muted: #23262c;
+  --muted-foreground: #a6adb8;
+  --border: rgb(214 226 255 / 20%);
+}
+
+.sheet[data-tone="blueprint"] {
+  --mat: #2160f0;
+  --fine: rgb(255 255 255 / 9%);
+  --major: rgb(255 255 255 / 20%);
+  --rail: rgb(255 255 255 / 45%);
+  --tick: rgb(255 255 255 / 70%);
+  --digit: #d5e1ff;
+  --mark: #fff;
+  --foreground: #fff;
+  --muted: #1a52d4;
+  --muted-foreground: #e3ebff;
+  --border: rgb(255 255 255 / 40%);
+}
+
+.grid {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--zero) - 2000px);
+  z-index: -1;
+  width: 6000px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--major) 1px, transparent 1px),
+    linear-gradient(var(--fine) 1px, transparent 1px),
+    linear-gradient(90deg, var(--fine) 1px, transparent 1px);
+  background-size:
+    100px 100px,
+    100px 100px,
+    20px 20px,
+    20px 20px;
+}
+
+/* The content column. */
+.column {
+  width: var(--col);
+  margin-left: var(--zero);
+}
+
+/* Edge to edge, except for the ruler. */
+.bleed {
+  margin-left: var(--ruler);
+}
+
+/* ---- Rulers ---- */
+
+.rulerX,
+.rulerY {
+  overflow: clip;
+  background: var(--mat);
+  color: var(--digit);
+  font-family: var(--font-commit-mono), monospace;
+  font-size: 9px;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.rulerX {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--ruler);
+  box-shadow: inset 0 -1px var(--border);
+}
+
+.rulerY {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: 20;
+  width: var(--ruler);
+  box-shadow: inset -1px 0 var(--border);
+}
+
+.ticksX,
+.ticksY {
+  position: absolute;
+  opacity: 0.6;
+}
+
+.ticksX {
+  bottom: 0;
+  left: calc(var(--zero) - 2000px);
+  width: 6000px;
+  height: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--tick) 0 1px,
+    transparent 1px 10px
+  );
+}
+
+.ticksY {
+  inset-block: 0;
+  right: 0;
+  width: 5px;
+  background: repeating-linear-gradient(
+    var(--tick) 0 1px,
+    transparent 1px 10px
+  );
+}
+
+.numberX,
+.numberY {
+  position: absolute;
+}
+
+.numberX {
+  bottom: 0;
+  height: 100%;
+  padding: 3px 0 0 4px;
+  border-left: 1px solid transparent;
+  background: linear-gradient(var(--tick), var(--tick)) left bottom / 1px 9px
+    no-repeat border-box;
+}
+
+.numberY {
+  right: 0;
+  width: 100%;
+  padding: 4px 7px 0 0;
+  border-top: 1px solid transparent;
+  background: linear-gradient(var(--tick), var(--tick)) right top / 9px 1px
+    no-repeat border-box;
+  writing-mode: vertical-rl;
+}
+
+.corner {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--ruler);
+  background: var(--mat);
+  box-shadow: inset -1px -1px var(--border);
+}
+
+/* ---- What the pointer reads off the rulers ---- */
+
+.markX,
+.markY,
+.spanX,
+.spanY,
+.selection {
+  position: absolute;
+  opacity: 0;
+}
+
+.sheet[data-tracking] :is(.markX, .markY),
+.sheet[data-measuring] :is(.spanX, .spanY, .selection) {
+  opacity: 1;
+}
+
+.markX,
+.markY {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--mark) 22%, var(--mat));
+  color: var(--mark);
+}
+
+.markX {
+  inset-block: 0;
+  left: -15px;
+  width: 30px;
+  box-shadow: inset 0 -2px var(--mark);
+}
+
+.markY {
+  right: 0;
+  left: 0;
+  top: -15px;
+  height: 30px;
+  box-shadow: inset -2px 0 var(--mark);
+  writing-mode: vertical-rl;
+}
+
+.spanX,
+.spanY {
+  background: color-mix(in srgb, var(--mark) 18%, transparent);
+}
+
+.spanX {
+  inset-block: 0;
+  left: 0;
+  border-inline: 1px solid var(--mark);
+}
+
+.spanY {
+  inset-inline: 0;
+  top: 0;
+  border-block: 1px solid var(--mark);
+}
+
+.selection {
+  top: 0;
+  left: 0;
+  z-index: 10;
+  outline: 1px solid var(--mark);
+  outline-offset: -1px;
+  pointer-events: none;
+}
+
+.size {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 3px 6px;
+  background: var(--mark);
+  color: var(--mat);
+  font-family: var(--font-commit-mono), monospace;
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* ---- Hairlines, worn like pencil on paper ---- */
+
+.railLeft,
+.railRight,
+.railLeftOuter,
+.railRightOuter {
+  position: absolute;
+  inset-block: 0;
+  z-index: -1;
+  display: none;
+  width: 1px;
+  background: var(--rail);
+  mask-image: linear-gradient(
+    #000 0 11%,
+    rgb(0 0 0 / 35%) 11% 14%,
+    #000 14% 32%,
+    transparent 32% 33%,
+    rgb(0 0 0 / 60%) 33% 52%,
+    #000 52% 67%,
+    rgb(0 0 0 / 20%) 67% 70%,
+    #000 70% 88%,
+    rgb(0 0 0 / 50%) 88% 100%
+  );
+  mask-size: 1px 149px;
+}
+
+.railLeft {
+  left: calc(var(--zero) - 40px);
+}
+
+.railRight {
+  left: calc(var(--zero) + var(--col) + 40px);
+}
+
+.railLeftOuter {
+  left: calc(var(--zero) - 100px);
+}
+
+.railRightOuter {
+  left: calc(var(--zero) + var(--col) + 100px);
+}
+
+@media (min-width: 1024px) {
+  .railLeft,
+  .railRight {
+    display: block;
+  }
+}
+
+@media (min-width: 1400px) {
+  .railLeftOuter,
+  .railRightOuter {
+    display: block;
+    opacity: 0.5;
+  }
+}
+
+/* The name of the sheet, in the margin for as long as the sheet is on screen. */
+.label {
+  position: absolute;
+  inset-block: 40px;
+  left: calc(var(--zero) + var(--col) + 52px);
+  display: none;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.label span {
+  position: sticky;
+  top: 60px;
+  writing-mode: vertical-rl;
+}
+
+@media (min-width: 1024px) {
+  .label {
+    display: block;
+  }
+}
+
+/* ---- Construction lines on the blue sheets ---- */
+
+.guides {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  color: rgb(255 255 255 / 48%);
+  pointer-events: none;
+}
+
+.guides > svg {
+  position: absolute;
+  top: 0;
+  left: var(--zero);
+  width: var(--col);
+  height: 100%;
+  overflow: visible;
+}
+
+.guides circle {
+  r: clamp(130px, 30vw, 430px);
+}
+
+/* Two lines across the whole sheet, along the top and bottom of the element. */
+.guided {
+  --above: 0px;
+  --below: 0px;
+  position: relative;
+}
+
+.guided::before,
+.guided::after {
+  content: "";
+  position: absolute;
+  left: -100vw;
+  z-index: -1;
+  width: 300vw;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgb(255 255 255 / 48%) 0 9px,
+    transparent 9px 15px
+  );
+  pointer-events: none;
+}
+
+.guided::before {
+  top: var(--above);
+}
+
+.guided::after {
+  bottom: var(--below);
+}
+
+/* Lifts text off the lines behind it, as labels on a map are. */
+.halo {
+  text-shadow:
+    0 0 2px var(--mat),
+    0 0 2px var(--mat),
+    0 0 3px var(--mat),
+    0 0 4px var(--mat),
+    0 0 4px var(--mat),
+    0 0 6px var(--mat),
+    0 0 6px var(--mat);
+}
+
+/* Keeps lines on their own sheet, but lets them reach its sides. */
+.contained {
+  clip-path: inset(0 -100vw);
+}
+
+.hatch {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--rail) 0 1px,
+    transparent 1px 7px
+  );
+}
+
+@media print {
+  .rulerX,
+  .rulerY,
+  .grid {
+    display: none;
+  }
+}

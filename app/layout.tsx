@@ -3,7 +3,7 @@ import localFont from "next/font/local"
 import type { Metadata, Viewport } from "next"
 
 import "./globals.css"
-import { SiteSound } from "@/components/site-sound"
+import { SiteHeader } from "@/components/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 import {
@@ -124,8 +124,8 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>
+          <SiteHeader />
           {children}
-          <SiteSound />
           <Analytics />
         </ThemeProvider>
       </body>

@@ -9,6 +9,8 @@ export const portfolioProjects: PortfolioProject[] = [
     type: "project",
     slug: "thrine",
     title: "Thrine",
+    summary:
+      "Turns a 3D model into an animated web component you can embed.",
     link: "https://www.thrine.app",
     col: 1,
     order: 2,
@@ -75,6 +77,8 @@ export const portfolioProjects: PortfolioProject[] = [
     type: "project",
     slug: "canvas",
     title: "Canvas",
+    summary:
+      "Turns a Figma file into clean code for web and mobile.",
     link: "https://canvas.originkit.dev",
     col: 2,
     order: 0,
@@ -124,6 +128,8 @@ export const portfolioProjects: PortfolioProject[] = [
     type: "project",
     slug: "code",
     title: "Code",
+    summary:
+      "A desktop workspace for running several coding agents side by side. A fork of T3 Code.",
     col: 2,
     order: 1,
     media: [
@@ -188,6 +194,9 @@ export const portfolioProjects: PortfolioProject[] = [
     type: "project",
     slug: "orbit",
     title: "Orbit",
+    summary:
+      "A free Mac screen recorder that adds the zooms and polish for you. A fork of BetterCapture.",
+    proof: "19 GitHub stars",
     link: "https://github.com/diip3sh/orbit",
     col: 1,
     order: 0,
@@ -248,11 +257,84 @@ export const portfolioProjects: PortfolioProject[] = [
       "Shipped a local `MCP` server with `inspect_page`, `record_page`, and `export_recording` tools, plus one-click Connect per agent in Settings that only adds Orbit's own entry.",
     ],
   },
+  //tailwindcss-concentric
+  {
+    type: "project",
+    slug: "tailwindcss-concentric",
+    title: "tailwindcss-concentric",
+    summary: "A Tailwind plugin that makes nested rounded corners line up.",
+    proof: "10k npm downloads a month",
+    link: "https://tailwindcss-concentric.diip3sh.xyz",
+    col: 1,
+    order: 4,
+    media: [
+      {
+        type: "video",
+        src: "https://cdn.jsdelivr.net/gh/diip3sh/tailwindcss-concentric@main/brand/film.mp4",
+        poster: "https://tailwindcss-concentric.diip3sh.xyz/og.png",
+        alt: "A magnified corner where the gap becomes even once rounded-concentric is switched on",
+        width: 1080,
+        height: 1350,
+      },
+    ],
+    stack: ["Tailwind CSS v4", "CSS", "TypeScript", "Playwright", "Vitest", "Astro"],
+    description:
+      "tailwindcss-concentric is a Tailwind CSS v4 plugin that gives nested rounded elements the right corner radius: the outer radius minus the gap. Add one class to the child and it follows its parent across breakpoints and states, with no JavaScript and no config. It also handles wrappers, margins, borders, right-to-left layouts, and squircles, and comes with an `audit` command that finds mismatched corners in an existing codebase.",
+    challenges: [
+      "Reading the parent's radius and padding from the Tailwind classes people already wrote, without JavaScript.",
+      "Keeping deeply nested corners correct when each level depends on the one above it.",
+      "Supporting right-to-left layouts when the build tool rewrites the CSS selector that detects them.",
+      "Finding corners that are already wrong in an existing codebase.",
+    ],
+    solutions: [
+      "Added variables to Tailwind's own utilities, so `p-4` and `rounded-2xl` also publish their values to their children.",
+      "Alternated two inherited variable slots by depth, which is exact for nine nested levels and adds about 3.2 KB gzipped to an app.",
+      "Wrote left and right values for both directions and let global rules pick the right set from the nearest `dir`.",
+      "Shipped an `audit` command that names the file, the line, and the class to use instead, and can fail a CI run.",
+    ],
+  },
+  //tasteprint
+  {
+    type: "project",
+    slug: "tasteprint",
+    title: "Tasteprint",
+    summary: "A Mac app that saves the design you like, so Claude can design with it.",
+    link: "https://github.com/diip3sh/tasteprint",
+    col: 2,
+    order: 4,
+    media: [
+      {
+        type: "video",
+        src: "https://cdn.jsdelivr.net/gh/diip3sh/tasteprint@main/docs/media/tasteprint.mp4",
+        alt: "A page is saved with a note, lands in the library, and is used as a reference for a new pricing page",
+        width: 1920,
+        height: 1080,
+      },
+    ],
+    stack: ["Blood", "WebKit", "SQLite", "AVFoundation", "MCP", "Apple Intelligence"],
+    description:
+      "Tasteprint is a Mac app that keeps the design you like and what you liked about it. Copy a link or an image in any app, press a shortcut, and type a note. It captures screenshots, colours, fonts, and motion in the background, and labels each save with the model built into macOS. Claude can then search your saves and notes over MCP before it designs something in your taste. Everything you save stays on your Mac.",
+    challenges: [
+      "Saving instantly from any app, even though capturing a page can take many seconds.",
+      "Drawing pages that can hang or crash without taking the app down with them.",
+      "Letting Claude use the library whether or not the app is open.",
+      "Getting useful labels from the small model that runs on the Mac.",
+    ],
+    solutions: [
+      "Added each save to a queue and returned straight away, with a separate worker that captures it and outlives the window.",
+      "Gave every page its own process with a 90 second limit, and kept files only when the whole capture succeeds.",
+      "Made the SQLite library the shared part, so the app, the commands, and the `MCP` server each open it directly.",
+      "Asked five short questions instead of one long one, took tags from a fixed list, and measured colours instead of asking.",
+    ],
+  },
   //playthrou
   {
     type: "project",
     slug: "playthrou",
     title: "Playthru",
+    summary:
+      "Scripted product demos that run on your real interface.",
+    proof: "8 GitHub stars",
     link: "https://playthrou.diip3sh.xyz",
     col: 2,
     order: 2,
@@ -288,6 +370,9 @@ export const portfolioProjects: PortfolioProject[] = [
     type: "project",
     slug: "feel",
     title: "Feel",
+    summary:
+      "Interactions driven by physics, with no durations or easing curves.",
+    proof: "69 GitHub stars",
     link: "https://diip3sh.github.io/feel",
     col: 1,
     order: 3,
@@ -335,6 +420,9 @@ export const portfolioProjects: PortfolioProject[] = [
     type: "project",
     slug: "exploded",
     title: "Exploded",
+    summary:
+      "Takes a live UI component apart, layer by layer.",
+    proof: "60 GitHub stars",
     link: "https://diip3sh.github.io/exploded",
     col: 2,
     order: 3,

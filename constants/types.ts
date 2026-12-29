@@ -41,6 +41,10 @@ export type PortfolioProject = {
   type: "project"
   slug: string
   title: string
+  // One plain sentence, used wherever the project is listed.
+  summary: string
+  // A public number worth showing, such as stars or downloads.
+  proof?: string
   col: 1 | 2
   order: number
   link?: string
@@ -88,6 +92,7 @@ export type ContactInfo = {
 export type HomeIntro = {
   name: string
   role: string
+  tagline: string
   description: string
   bio: string
   currentCompany: SocialLink
@@ -115,6 +120,8 @@ export type Experience = {
   company: string
   dates: string
   description: string
+  // The single result shown on the home pages.
+  result: string
 }
 
 export type Certification = {

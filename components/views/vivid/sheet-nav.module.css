@@ -1,0 +1,137 @@
+/* A title block of three rows. On large screens its upright lines fall on the
+   large squares of the paper: the corners are the margins of the column, and
+   the name takes the middle of it. */
+.nav {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(3, var(--nav-row));
+  padding-left: var(--ruler);
+  border-bottom: 1px solid var(--rail);
+  background: var(--mat);
+}
+
+.nav,
+.nav * {
+  border-color: var(--rail);
+}
+
+.name {
+  grid-area: 1 / 1 / 2 / 9;
+}
+
+.hello {
+  grid-area: 1 / 9 / 2 / 13;
+}
+
+.sections {
+  grid-area: 2 / 1 / 3 / 13;
+}
+
+.toggles {
+  grid-area: 3 / 1 / 4 / 9;
+}
+
+.view {
+  grid-area: 3 / 9 / 4 / 13;
+}
+
+/* Without the row of sections. */
+.home {
+  grid-template-rows: repeat(2, var(--nav-row));
+}
+
+.home .toggles {
+  grid-area: 2 / 1 / 3 / 9;
+}
+
+.home .view {
+  grid-area: 2 / 9 / 3 / 13;
+}
+
+.logo {
+  width: 44px;
+  aspect-ratio: 1.05;
+  background: var(--foreground);
+  mask: url("/logo.svg") center / 290% auto no-repeat;
+}
+
+@media (min-width: 1024px) {
+  .nav {
+    --side: round(down, var(--col) * 0.375, 100px);
+    /* The ruler lies over the start of the first column. */
+    padding-left: 0;
+    grid-template-columns:
+      var(--zero) var(--side) minmax(0, 1fr) var(--side)
+      calc(100% - var(--zero) - var(--col));
+  }
+
+  .social,
+  .mark {
+    margin-left: var(--ruler);
+  }
+
+  .social {
+    grid-area: 1 / 1;
+  }
+
+  .mark {
+    grid-area: 2 / 1 / 4 / 2;
+  }
+
+  .sections {
+    grid-area: 1 / 2;
+  }
+
+  .lineStart {
+    grid-area: 2 / 2;
+  }
+
+  .emptyStart {
+    grid-area: 3 / 2;
+  }
+
+  .name {
+    grid-area: 1 / 3 / 4 / 4;
+  }
+
+  .toggles {
+    grid-area: 1 / 4;
+  }
+
+  .lineEnd {
+    grid-area: 2 / 4;
+  }
+
+  .emptyEnd {
+    grid-area: 3 / 4;
+  }
+
+  .view {
+    grid-area: 1 / 5;
+  }
+
+  .hello {
+    grid-area: 2 / 5 / 4 / 6;
+  }
+
+  .home {
+    grid-template-rows: repeat(3, var(--nav-row));
+  }
+
+  .home .social {
+    grid-area: 1 / 2;
+    margin-left: 0;
+  }
+
+  .home .mark {
+    grid-area: 1 / 1 / 4 / 2;
+  }
+
+  .home .toggles {
+    grid-area: 1 / 4;
+  }
+
+  .home .view {
+    grid-area: 1 / 5;
+  }
+}

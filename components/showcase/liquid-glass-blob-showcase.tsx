@@ -32,7 +32,7 @@ const clamp = (value: number, minimum: number, maximum: number) =>
 const isSafariBrowser = () => /^((?!chrome|android).)*safari/i.test(window.navigator.userAgent);
 
 const LiquidGlassBlob = () => {
-  const { resolvedTheme } = useTheme();
+  const { forcedTheme, resolvedTheme } = useTheme();
   const [isMounted, setIsMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -40,7 +40,7 @@ const LiquidGlassBlob = () => {
   }, []);
 
   const backgroundImageUrl =
-    isMounted && resolvedTheme === "light"
+    isMounted && (forcedTheme ?? resolvedTheme) === "light"
       ? "/grid-background-light.webp"
       : "/grid-background-dark.webp";
 
@@ -138,6 +138,12 @@ const LiquidGlassBlob = () => {
 
     const updateSceneSize = () => {
       const { width, height } = container.getBoundingClientRect();
+
+      // Measured as empty while the page is being left; dividing by it breaks the filter.
+      if (width === 0 || height === 0) {
+        return;
+      }
+
       const nextSize = { width, height };
       const centeredPosition = {
         x: width / 2 - lensSize / 2,

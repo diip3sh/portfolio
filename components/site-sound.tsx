@@ -39,9 +39,9 @@ const subscribe = (listener: () => void) => {
   }
 }
 
-// Plays cues for every element marked with `data-ruido`, and lets visitors
-// turn them off. Mounted once in the root layout.
-export const SiteSound = () => {
+// Plays cues for every element marked with `data-ruido`, and lets visitors turn
+// them off. Use it once per page.
+export const useSound = () => {
   useBind()
   const isEnabled = useSyncExternalStore(subscribe, getPreference, () => true)
 
@@ -49,7 +49,7 @@ export const SiteSound = () => {
     setEnabled(isEnabled)
   }, [isEnabled])
 
-  const handleToggle = () => {
+  const toggle = () => {
     const nextIsEnabled = !isEnabled
     savePreference(nextIsEnabled)
     setEnabled(nextIsEnabled)
@@ -60,15 +60,22 @@ export const SiteSound = () => {
     }
   }
 
+  return { isEnabled, toggle }
+}
+
+export const SiteSound = () => {
+  const { isEnabled, toggle } = useSound()
+
   return (
-    <div className="mx-auto max-w-3xl p-6">
+    <div className="whitespace-nowrap">
       <button
         type="button"
+        aria-label="Sound effects"
         aria-pressed={isEnabled}
-        onClick={handleToggle}
-        className="cursor-pointer underline"
+        onClick={toggle}
+        className="cursor-pointer py-2 underline underline-offset-4"
       >
-        Sound effects
+        Sound
       </button>{" "}
       <span aria-hidden="true">{isEnabled ? "on" : "off"}</span>
     </div>

@@ -1,0 +1,23 @@
+.lines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: rgb(255 255 255 / 50%);
+  fill: none;
+  stroke: currentColor;
+  stroke-dasharray: 9 6;
+  pointer-events: none;
+}
+
+.lines path {
+  vector-effect: non-scaling-stroke;
+}
+
+.step {
+  border-top: 1px solid rgb(255 255 255 / 50%);
+  border-left: 1px solid rgb(255 255 255 / 50%);
+  background: rgb(255 255 255 / 6%);
+}

@@ -423,7 +423,7 @@ export const SetTimer = ({ resetSignal = 0 }: SetTimerProps) => {
   }
 
   return (
-    <main className="flex h-[500px] w-full items-center justify-center overflow-hidden p-5">
+    <div className="flex h-[500px] w-full items-center justify-center overflow-hidden p-5">
       <motion.section
         aria-label="Timer"
         initial={{
@@ -528,6 +528,6 @@ export const SetTimer = ({ resetSignal = 0 }: SetTimerProps) => {
           </motion.button>
         </ContentLayer>
       </motion.section>
-    </main>
+    </div>
   )
 }

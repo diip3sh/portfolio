@@ -1,4 +1,4 @@
-import { HomePage } from "@/components/home-page"
+import { VividHomePage } from "@/components/views/vivid/home-page"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo"
 
 export default function Page() {
@@ -55,7 +55,7 @@ export default function Page() {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <HomePage />
+      <VividHomePage />
     </>
   )
 }

@@ -1,0 +1,68 @@
+/* The desk under the paper. It shows around a sheet that is pushed back. */
+.desk {
+  position: relative;
+  isolation: isolate;
+  background: #a8a8a2;
+}
+
+.back {
+  position: relative;
+}
+
+/* Sinks towards the middle of the screen. A sheet taller than the screen sinks
+   towards the top of the screen instead, or its ruler, which is stuck there,
+   would come down with a part of the sheet above it. */
+.sheet {
+  --hidden: 100% - 100svh;
+  /* The squares and lines are drawn wider than the screen. */
+  overflow: clip;
+  transform-origin: 50%
+    calc(var(--hidden) + clamp(0px, 50svh - 999 * (var(--hidden)), 50svh));
+}
+
+.shade,
+.shadow {
+  position: absolute;
+  pointer-events: none;
+}
+
+.shade {
+  inset: 0;
+  z-index: 40;
+  background: #16181a;
+}
+
+.front {
+  position: relative;
+  z-index: 1;
+}
+
+/* Falls on the sheet behind, just above the edge of the one in front. */
+.shadow {
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 140px;
+  background: linear-gradient(
+    to top,
+    rgb(22 24 26 / 30%),
+    rgb(22 24 26 / 10%) 35%,
+    transparent
+  );
+}
+
+/* The sheet behind stays where it is for one screen of scrolling, which is what
+   the one in front takes to cover it. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .back {
+    position: sticky;
+  }
+
+  .hold {
+    height: 100svh;
+  }
+
+  .front {
+    margin-top: -100svh;
+  }
+}

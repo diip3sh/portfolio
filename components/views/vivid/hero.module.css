@@ -1,0 +1,204 @@
+.stage {
+  --frame-height: min(128cqw, 620px);
+  --frame-width: calc(var(--frame-height) * 0.618);
+  position: relative;
+  /* The parts sink towards the middle of the machine. */
+  perspective: 1100px;
+  /* Lines and words run on to the edges of the screen, but not over the header. */
+  clip-path: inset(0 -100vw);
+  padding-block: 36px 48px;
+}
+
+.headline {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(28px, 8.4cqw, 48px);
+  text-align: center;
+}
+
+/* A golden rectangle with the machine in it. */
+.figure {
+  position: relative;
+  width: var(--frame-width);
+  height: var(--frame-height);
+  margin: 12px auto 0;
+  /* On small screens the lines end where the text begins. */
+  clip-path: inset(-100vh -100vw 0);
+}
+
+.pattern,
+.words {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pattern svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+}
+
+.lines {
+  color: var(--rail);
+}
+
+/* ---- Words ---- */
+
+.words {
+  /* How far they fly. */
+  --reach-x: 74cqw;
+  --reach-y: 60cqw;
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+[data-together] > .words {
+  opacity: 1;
+}
+
+.words span {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  color: color-mix(in srgb, var(--foreground) 46%, var(--mat));
+  font-family: var(--font-commit-mono), monospace;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+/* The machine makes them, so there are none while it is apart. */
+[data-words] > .words span {
+  animation: fly linear infinite;
+}
+
+[data-words]:not([data-in-view]) > .words span {
+  animation-play-state: paused;
+}
+
+@keyframes fly {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  14% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(
+        calc(-50% + var(--x) * var(--reach-x)),
+        calc(-50% + var(--y) * var(--reach-y))
+      )
+      rotate(var(--tilt)) scale(1.1);
+  }
+}
+
+.body {
+  position: relative;
+  max-width: 60ch;
+  padding-top: 24px;
+}
+
+.links {
+  position: relative;
+  padding-top: 20px;
+}
+
+/* Half as many words where there is little room. */
+@media (max-width: 639px) {
+  .words span:nth-child(even) {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stage {
+    /* What is left of the screen below the ruler and the navigation. */
+    --stage: clamp(570px, 100svh - 141px, 1040px);
+    --frame-height: calc(var(--stage) * 0.8);
+    height: var(--stage);
+    padding-block: 0;
+  }
+
+  .headline {
+    position: absolute;
+    top: calc(var(--stage) * 0.045);
+    right: 0;
+    left: 0;
+    font-size: clamp(34px, var(--stage) * 0.06, 60px);
+  }
+
+  .figure {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    margin: 0 0 0 calc(var(--frame-width) / -2);
+    clip-path: none;
+  }
+
+  .pattern svg {
+    stroke-width: 1.9;
+  }
+
+  .words {
+    --reach-x: 66cqw;
+    --reach-y: calc(var(--stage) * 0.62);
+  }
+
+  .body,
+  .links {
+    position: absolute;
+    bottom: calc(var(--stage) * 0.07);
+    padding: 0;
+  }
+
+  .body {
+    left: 0;
+    width: calc(50% - var(--frame-width) / 2 - 24px);
+    max-width: 300px;
+  }
+
+  .links {
+    right: 0;
+  }
+}
+
+/* ---- Once, on arrival: the lines ---- */
+
+.lines :is(path, circle) {
+  stroke-dasharray: 1;
+  animation: draw 1300ms cubic-bezier(0.65, 0, 0.15, 1) both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The words stand still, where they would be halfway. */
+@media (prefers-reduced-motion: reduce) {
+  [data-together] > .words span {
+    opacity: 1;
+    transform: translate(
+        calc(-50% + var(--x) * var(--reach-x) * 0.62),
+        calc(-50% + var(--y) * var(--reach-y) * 0.62)
+      )
+      rotate(var(--tilt));
+    animation: none;
+  }
+}
